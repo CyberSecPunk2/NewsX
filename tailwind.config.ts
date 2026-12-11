@@ -57,7 +57,7 @@ const config: Config = {
         },
       },
       animation: {
-        marquee: "marquee 50s linear infinite",
+        marquee: "marquee 150s linear infinite",
         "fade-in": "fadeIn 180ms ease-out",
       },
     },

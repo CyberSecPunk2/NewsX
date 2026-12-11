@@ -16,10 +16,10 @@ export function NewsCard({ story, isSelected, onSelect }: NewsCardProps) {
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-xl border transition-base",
+        "newsx-card group relative overflow-hidden rounded-xl border transition-base",
         "bg-surface shadow-card hover:shadow-elevated",
         isSelected
-          ? "border-accent-500 ring-1 ring-accent-500/40"
+          ? "border-brand ring-1 ring-brand/40"
           : "border-line hover:border-brand",
       )}
     >
@@ -33,6 +33,7 @@ export function NewsCard({ story, isSelected, onSelect }: NewsCardProps) {
         <SafeImage
           src={story.image}
           alt={story.imageAlt}
+          category={story.categories[0] ?? "Technology"}
           aspectClass="aspect-[16/9]"
         />
 
@@ -49,11 +50,18 @@ export function NewsCard({ story, isSelected, onSelect }: NewsCardProps) {
             ))}
           </div>
 
+          {story.corroboration ? (
+            <p className="text-[11px] font-semibold text-brand">
+              Also covered by {story.corroboration.publisherCount - 1} other{" "}
+              {story.corroboration.publisherCount === 2 ? "publisher" : "publishers"}
+            </p>
+          ) : null}
+
           <h3
             className="font-editorial text-lg font-semibold leading-snug tracking-tightish sm:text-xl"
             style={{ color: "rgb(var(--ink))" }}
           >
-            {story.headline}
+            {story.teaserHeadline ?? story.headline}
           </h3>
 
           <p

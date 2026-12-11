@@ -13,11 +13,8 @@ interface TopicSelectorProps {
 /**
  * TopicSelector — visual multi-select dropdown in the header.
  *
- * IMPORTANT: this is a visual control only. Selecting or deselecting
- * a topic here MUST NOT filter the news feed, change the selected
- * story, alter the NewsX analysis, or trigger any other navigation.
- * It exists to mirror the profile interests UI inside the header so
- * the two surfaces are visually consistent.
+ * Topic choices are stored locally and prioritise matching categories
+ * in the news feed.
  */
 export function TopicSelector({ selected, onChange }: TopicSelectorProps) {
   const [open, setOpen] = useState(false);
@@ -135,7 +132,7 @@ export function TopicSelector({ selected, onChange }: TopicSelectorProps) {
             })}
           </div>
           <p className="mt-3 px-1 text-[11px] leading-relaxed text-muted">
-            Topic selection is visual only. It does not filter the news feed.
+            Matching stories are prioritised in your feed.
           </p>
         </div>
       ) : null}

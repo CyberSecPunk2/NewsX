@@ -21,9 +21,9 @@ export function CategoryFilters({
   return (
     <nav
       aria-label="News categories"
-      className="border-b border-ink-100 bg-paper-50"
+      className="newsx-category-nav mb-4 border-b border-hairline bg-transparent"
     >
-      <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+      <div className="newsx-scrollbar flex gap-5 overflow-x-auto pt-2">
         {FILTER_ORDER.map((filter) => {
           const isActive = filter === active;
           return (
@@ -33,10 +33,10 @@ export function CategoryFilters({
                 onClick={() => onChange(filter)}
                 aria-pressed={isActive}
                 className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-base",
+                  "inline-flex shrink-0 items-center gap-2 rounded-none border-x-0 border-t-0 border-b-2 px-1 pb-3 pt-2 text-sm font-semibold uppercase tracking-[0.1em] transition-base",
                   isActive
-                    ? "border-accent-500 bg-accent-500 text-white shadow-sm"
-                    : "border-ink-200 bg-white text-ink-600 hover:border-ink-300 hover:text-ink-900",
+                    ? "border-brand bg-transparent text-brand"
+                    : "border-transparent bg-transparent text-muted hover:border-brand/50 hover:text-ink",
                 )}
               >
                 <span>{filter}</span>
@@ -44,8 +44,8 @@ export function CategoryFilters({
                   className={cn(
                     "rounded-full px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
                     isActive
-                      ? "bg-white/15 text-white"
-                      : "bg-ink-50 text-ink-500",
+                      ? "bg-brand-soft text-brand"
+                      : "bg-surface-muted text-muted",
                   )}
                 >
                   {counts[filter]}
