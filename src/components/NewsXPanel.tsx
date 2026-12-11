@@ -48,7 +48,7 @@ export function NewsXPanel({
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand">
             NewsX insights
           </p>
-          <h2 className="mt-1 text-lg font-bold tracking-tight text-ink sm:text-xl">
+          <h2 className="mt-1 font-editorial text-xl font-medium tracking-tight text-ink sm:text-2xl">
             What this story means
           </h2>
           <p className="mt-1 max-w-2xl text-sm leading-6 text-muted">

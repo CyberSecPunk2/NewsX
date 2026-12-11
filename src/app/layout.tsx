@@ -15,7 +15,7 @@ const themeInitScript = `
     var stored = window.localStorage.getItem('newsx.theme');
     var theme = stored === 'light' || stored === 'dark'
       ? stored
-      : 'dark';
+      : 'light';
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {

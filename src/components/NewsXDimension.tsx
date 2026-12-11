@@ -57,7 +57,7 @@ export function NewsXDimension({
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
               Article insight
             </p>
-            <h3 className="break-words text-base font-bold leading-snug tracking-tight text-ink sm:text-lg">
+            <h3 className="break-words font-editorial text-lg font-medium leading-snug tracking-tight text-ink sm:text-xl">
               {title}
             </h3>
           </div>
