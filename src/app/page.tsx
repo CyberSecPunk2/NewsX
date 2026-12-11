@@ -186,7 +186,9 @@ export default function HomePage() {
   const remainingStories = featuredStory
     ? searchedStories.slice(1)
     : searchedStories;
-  const visibleStories = remainingStories.slice(0, visibleStoryCount);
+  const latestStories = featuredStory ? remainingStories.slice(0, 3) : [];
+  const feedStories = remainingStories.slice(latestStories.length);
+  const visibleStories = feedStories.slice(0, visibleStoryCount);
   const selectedStory =
     searchedStories.find((story) => story.id === selectedId) ?? null;
 
@@ -241,37 +243,35 @@ export default function HomePage() {
       >
         {!showStory ? (
           <>
-            <div className="newsx-masthead mb-7 overflow-hidden rounded-[2rem] border border-line">
-              <div className="relative px-6 py-8 sm:px-10 sm:py-11">
+            <div className="newsx-masthead mb-5 overflow-hidden rounded-xl border border-line">
+              <div className="relative px-5 py-5 sm:px-7 sm:py-6">
                 <div className="newsx-orbit newsx-orbit-one" />
                 <div className="newsx-orbit newsx-orbit-two" />
                 <div className="relative z-10 max-w-3xl">
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/75 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand backdrop-blur">
-                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand backdrop-blur">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
                     The signal, not the noise
                   </div>
-                  <h1 className="font-editorial text-3xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-                    A clearer view
-                    <br />
-                    of what&apos;s happening.
+                  <h1 className="font-editorial text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
+                    A clearer view of what&apos;s happening.
                   </h1>
                   <p
-                    className="mt-4 max-w-xl text-sm leading-6 text-muted sm:text-base"
+                    className="mt-2 max-w-2xl text-sm leading-5 text-muted"
                     style={{ color: "rgb(var(--ink-muted))" }}
                   >
                     AI and technology reporting from established publishers.
                     Follow the source, compare the coverage, and make up your
                     own mind.
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-muted">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/75 px-3 py-2 backdrop-blur">
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] text-muted">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/75 px-3 py-1.5 backdrop-blur">
                       <Radio className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                       Live publisher feeds
                     </span>
-                    <span className="rounded-full border border-line bg-surface/75 px-3 py-2 backdrop-blur">
+                    <span className="rounded-full border border-line bg-surface/75 px-3 py-1.5 backdrop-blur">
                       Past 7 days
                     </span>
-                    <span className="rounded-full border border-line bg-surface/75 px-3 py-2 backdrop-blur">
+                    <span className="rounded-full border border-line bg-surface/75 px-3 py-1.5 backdrop-blur">
                       No borrowed API keys
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <label className="newsx-search mb-5 flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-card transition-base focus-within:border-brand/50 focus-within:ring-2 focus-within:ring-brand/10">
+              <label className="newsx-search mb-5 flex items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 shadow-card transition-base focus-within:border-brand/50 focus-within:ring-2 focus-within:ring-brand/10">
                 <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                 <span className="sr-only">Search headlines, sources, and topics</span>
                 <input
@@ -385,12 +385,19 @@ export default function HomePage() {
                 {!isLoading ? (
                   <>
                     {featuredStory ? (
-                      <article className="newsx-featured mb-5 overflow-hidden rounded-3xl border border-line bg-surface shadow-card">
-                        <div className="grid min-h-[300px] md:grid-cols-[1.05fr_0.95fr]">
-                          <div className="newsx-featured-copy order-2 flex flex-col justify-center p-6 sm:p-9 md:order-1">
+                      <article className="newsx-featured mb-6 overflow-hidden rounded-xl border border-line shadow-card">
+                        <SafeImage
+                          src={featuredStory.image}
+                          alt={featuredStory.imageAlt}
+                          category={featuredStory.categories[0] ?? "Technology"}
+                          aspectClass="h-full w-full"
+                          className="newsx-featured-image"
+                        />
+                        <div className="newsx-featured-content relative z-10 grid min-h-[440px] gap-8 p-5 sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.42fr)] lg:min-h-[500px] lg:p-10">
+                          <div className="newsx-featured-copy flex min-w-0 flex-col justify-end">
                             <div className="mb-4 flex flex-wrap items-center gap-2">
-                              <span className="rounded-full bg-brand-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand">
-                                Featured story
+                              <span className="newsx-kicker rounded-full border border-brand/40 bg-brand-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-brand">
+                                Featured signal
                               </span>
                               {featuredStory.categories.slice(0, 2).map((category) => (
                                 <span key={category} className="rounded-full border border-line px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted">
@@ -398,10 +405,10 @@ export default function HomePage() {
                                 </span>
                               ))}
                             </div>
-                            <h2 className="font-editorial text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
+                            <h2 className="newsx-display max-w-3xl font-editorial text-3xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">
                               {featuredStory.teaserHeadline ?? featuredStory.headline}
                             </h2>
-                            <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted">
+                            <p className="mt-4 line-clamp-3 max-w-2xl text-sm leading-6 text-muted sm:text-base">
                               {featuredStory.summary}
                             </p>
                             <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
@@ -425,19 +432,51 @@ export default function HomePage() {
                             <button
                               type="button"
                               onClick={() => handleSelectStory(featuredStory.id)}
-                              className="mt-6 w-fit rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-surface transition-base hover:opacity-85"
+                              className="newsx-read-button mt-6 w-fit rounded-md border border-brand/60 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-brand transition-base hover:bg-brand hover:text-base"
                             >
-                              Explore this story
+                              Explore story
                             </button>
                           </div>
-                          <div className="newsx-featured-image order-1 min-h-[220px] md:order-2">
-                            <SafeImage
-                              src={featuredStory.image}
-                              alt={featuredStory.imageAlt}
-                              category={featuredStory.categories[0] ?? "Technology"}
-                              aspectClass="h-full min-h-[260px] aspect-auto"
-                            />
-                          </div>
+
+                          {latestStories.length > 0 ? (
+                            <aside className="newsx-latest self-center rounded-xl border border-white/10 p-4 sm:p-5">
+                              <div className="mb-4 flex items-center justify-between gap-3">
+                                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand">
+                                  Latest
+                                </p>
+                                <span className="h-px flex-1 bg-brand/25" />
+                              </div>
+                              <ul className="space-y-2">
+                                {latestStories.map((story) => (
+                                  <li key={story.id}>
+                                    <button
+                                      type="button"
+                                      onClick={() => handleSelectStory(story.id)}
+                                      className="newsx-latest-item group flex w-full items-center gap-3 rounded-lg p-2 text-left transition-base"
+                                    >
+                                      <span className="h-14 w-14 shrink-0 overflow-hidden rounded-md">
+                                        <SafeImage
+                                          src={story.image}
+                                          alt={story.imageAlt}
+                                          category={story.categories[0] ?? "Technology"}
+                                          aspectClass="h-full w-full"
+                                          className="rounded-md"
+                                        />
+                                      </span>
+                                      <span className="min-w-0">
+                                        <span className="newsx-latest-title block line-clamp-2 text-xs font-semibold leading-5 text-ink transition-base group-hover:text-brand">
+                                          {story.headline}
+                                        </span>
+                                        <span className="mt-1 block text-[10px] uppercase tracking-wider text-muted">
+                                          {story.source}
+                                        </span>
+                                      </span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            </aside>
+                          ) : null}
                         </div>
                       </article>
                     ) : null}
@@ -446,11 +485,11 @@ export default function HomePage() {
                       selectedId={selectedId}
                       onSelect={handleSelectStory}
                     />
-                    {remainingStories.length > visibleStories.length ? (
+                    {feedStories.length > visibleStories.length ? (
                       <div className="mt-6 flex flex-col items-center gap-2">
                         <p className="text-xs text-muted">
-                          Showing {Math.min(visibleStoryCount, remainingStories.length)} of{" "}
-                          {remainingStories.length} more stories
+                          Showing {Math.min(visibleStoryCount, feedStories.length)} of{" "}
+                          {feedStories.length} more stories
                         </p>
                         <button
                           type="button"
@@ -485,7 +524,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={handleBackToFeed}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-base hover:bg-surface-hover"
+              className="mb-5 inline-flex items-center gap-2 rounded-md border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-base hover:border-brand/50 hover:bg-surface-hover"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to NewsBoxes
@@ -495,75 +534,74 @@ export default function HomePage() {
               <div className="mx-auto w-full max-w-6xl space-y-7">
                 <article
                   aria-labelledby="selected-story-title"
-                  className="min-w-0 rounded-2xl border border-line bg-surface p-5 shadow-card sm:p-7"
+                  className="newsx-detail-card relative isolate min-w-0 overflow-hidden rounded-xl border border-line shadow-card"
                 >
-                  <div className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]">
-                    <div className="min-w-0">
-                      <div className="mb-4 flex flex-wrap items-center gap-2">
-                        {selectedStory.categories.map((category) => (
-                          <span
-                            key={category}
-                            className="rounded-full border border-line bg-surface-muted px-3 py-1 text-xs font-medium text-muted"
-                          >
-                            {category}
-                          </span>
-                        ))}
-                      </div>
-
-                      <h1
-                        id="selected-story-title"
-                        className="max-w-4xl break-words text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl"
-                      >
-                        {selectedStory.headline}
-                      </h1>
-
-                      <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-                        {selectedStory.summary}
-                      </p>
-
-                      <div className="mt-6 border-t border-hairline pt-4 text-sm text-muted">
-                        <p className="font-semibold text-ink">
-                          {selectedStory.source}
-                        </p>
-                        <time dateTime={selectedStory.date}>
-                          {formatDate(selectedStory.date)}
-                        </time>
-                        {selectedStory.corroboration ? (
-                          <p className="mt-3 rounded-lg border border-line bg-surface-muted p-3 leading-6">
-                            Similar coverage appears in{" "}
-                            <strong className="text-ink">
-                              {selectedStory.corroboration.providerCount} feeds
-                            </strong>{" "}
-                            across{" "}
-                            <strong className="text-ink">
-                              {selectedStory.corroboration.publisherCount} publisher
-                              domains
-                            </strong>
-                            ; this is not a truth verdict.
-                          </p>
-                        ) : null}
-                      </div>
-
-                      {selectedStory.sourceUrl ? (
-                        <a
-                          href={selectedStory.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline"
+                  <SafeImage
+                    src={selectedStory.image}
+                    alt={selectedStory.imageAlt}
+                    category={selectedStory.categories[0] ?? "Technology"}
+                    aspectClass="h-full w-full"
+                    className="newsx-detail-image"
+                  />
+                  <div className="newsx-detail-overlay absolute inset-0 z-[1]" />
+                  <div className="newsx-detail-content relative z-10 flex min-h-[430px] flex-col justify-end p-5 sm:min-h-[480px] sm:p-8 lg:min-h-[520px] lg:p-10">
+                    <div className="mb-4 flex flex-wrap items-center gap-2">
+                      {selectedStory.categories.map((category) => (
+                        <span
+                          key={category}
+                          className="rounded-full border border-white/25 bg-black/20 px-3 py-1 text-xs font-medium text-white/85 backdrop-blur"
                         >
-                          Read original source
-                        </a>
-                      ) : null}
+                          {category}
+                        </span>
+                      ))}
                     </div>
 
-                    <div className="min-h-[220px] min-w-0 md:min-h-[300px]">
-                      <SafeImage
-                        src={selectedStory.image}
-                        alt={selectedStory.imageAlt}
-                        category={selectedStory.categories[0] ?? "Technology"}
-                        aspectClass="aspect-[16/10] h-full min-h-[220px] md:aspect-auto"
-                      />
+                    <h1
+                      id="selected-story-title"
+                      className="newsx-display max-w-4xl break-words font-editorial text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-5xl"
+                    >
+                      {selectedStory.headline}
+                    </h1>
+
+                    <p className="mt-4 max-w-3xl text-base leading-7 text-white/80 sm:text-lg">
+                      {selectedStory.summary}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/20 pt-4 text-sm text-white/70">
+                      <p className="font-semibold text-white">
+                        {selectedStory.source}
+                      </p>
+                      <span aria-hidden="true">·</span>
+                      <time dateTime={selectedStory.date}>
+                        {formatDate(selectedStory.date)}
+                      </time>
                     </div>
+
+                    {selectedStory.corroboration ? (
+                      <p className="mt-3 w-fit max-w-3xl rounded-lg border border-white/15 bg-black/25 p-3 text-sm leading-6 text-white/80 backdrop-blur">
+                        Similar coverage appears in{" "}
+                        <strong className="text-white">
+                          {selectedStory.corroboration.providerCount} feeds
+                        </strong>{" "}
+                        across{" "}
+                        <strong className="text-white">
+                          {selectedStory.corroboration.publisherCount} publisher
+                          domains
+                        </strong>
+                        ; this is not a truth verdict.
+                      </p>
+                    ) : null}
+
+                    {selectedStory.sourceUrl ? (
+                      <a
+                        href={selectedStory.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="newsx-read-button mt-5 w-fit rounded-md border border-brand/60 px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-brand transition-base hover:bg-brand hover:text-base"
+                      >
+                        Read original source
+                      </a>
+                    ) : null}
                   </div>
                 </article>
 

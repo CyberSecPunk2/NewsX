@@ -60,7 +60,7 @@ export function NewsXPanel({
       </div>
 
       {story.sources?.length ? (
-        <div className="mb-4 rounded-xl border border-line bg-surface p-4">
+        <div className="newsx-source-card mb-4 rounded-xl border border-line bg-surface p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-semibold text-ink">
               {story.sources.length > 1

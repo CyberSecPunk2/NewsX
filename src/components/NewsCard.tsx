@@ -16,10 +16,10 @@ export function NewsCard({ story, isSelected, onSelect }: NewsCardProps) {
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-xl border transition-base",
+        "newsx-card group relative overflow-hidden rounded-xl border transition-base",
         "bg-surface shadow-card hover:shadow-elevated",
         isSelected
-          ? "border-accent-500 ring-1 ring-accent-500/40"
+          ? "border-brand ring-1 ring-brand/40"
           : "border-line hover:border-brand",
       )}
     >

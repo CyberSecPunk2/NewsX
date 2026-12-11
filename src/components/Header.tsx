@@ -33,7 +33,7 @@ export function Header({
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 border-b border-hairline bg-surface/85 backdrop-blur supports-[backdrop-filter]:bg-surface/70",
+        "newsx-header sticky top-0 z-30 border-b border-hairline bg-surface/85 backdrop-blur supports-[backdrop-filter]:bg-surface/70",
       )}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
@@ -43,8 +43,14 @@ export function Header({
           className="group flex items-center gap-2 text-ink transition-base focus-visible:outline-none"
           aria-label="NewsX home"
         >
-          <span className="text-lg font-bold tracking-tight sm:text-xl">
-            News<span className="text-brand">X</span>
+          <span className="inline-flex items-center gap-2 text-lg font-bold tracking-[0.12em] sm:text-xl">
+            <span className="h-2 w-2 rounded-full bg-brand shadow-[0_0_12px_rgb(var(--brand)/0.85)]" />
+            <span>
+              NEWS<span className="text-brand">X</span>
+            </span>
+          </span>
+          <span className="hidden border-l border-line pl-3 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted lg:inline">
+            Signal intelligence
           </span>
         </a>
 

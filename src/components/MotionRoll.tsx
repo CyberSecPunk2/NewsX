@@ -32,7 +32,7 @@ export function MotionRoll({ stories }: { stories: NewsStory[] }) {
       role="region"
       aria-label="News headlines ticker"
       className={cn(
-        "group/ticker border-b border-hairline bg-surface",
+        "newsx-ticker group/ticker border-b border-hairline bg-surface",
         "h-10",
       )}
     >

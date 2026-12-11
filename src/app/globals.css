@@ -37,19 +37,17 @@
 
 .dark {
   color-scheme: dark;
-  --bg: 0 0 0;
-  --surface: 22 24 28;
-  --surface-hover: 30 33 37;
-  --surface-muted: 14 16 19;
-  --ink: 231 233 234;
-  /* Slightly lifted vs the spec value (#71767B) so secondary text
-     clears WCAG AA against the very dark surfaces used in dark mode. */
-  --ink-muted: 157 166 174;
-  --hairline: 36 39 43;
-  --line: 47 51 54;
-  --brand: 29 155 240;
-  --brand-hover: 28 138 207;
-  --brand-soft: 8 32 50;
+  --bg: 5 10 15;
+  --surface: 9 17 23;
+  --surface-hover: 14 28 36;
+  --surface-muted: 7 13 19;
+  --ink: 226 240 243;
+  --ink-muted: 147 170 176;
+  --hairline: 21 43 51;
+  --line: 31 64 73;
+  --brand: 54 220 246;
+  --brand-hover: 22 190 218;
+  --brand-soft: 8 42 52;
 }
 
 html,
@@ -58,6 +56,13 @@ body {
   color: rgb(var(--ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark body {
+  background:
+    radial-gradient(ellipse at 50% -20rem, rgb(var(--brand) / 0.1), transparent 55%),
+    linear-gradient(180deg, #050a0f 0%, #071018 48%, #050a0f 100%);
+  background-attachment: fixed;
 }
 
 body {
@@ -135,6 +140,14 @@ html.dark {
     linear-gradient(115deg, rgb(var(--surface)) 8%, rgb(var(--surface-muted)) 100%);
 }
 
+.dark .newsx-masthead {
+  border-color: rgb(var(--brand) / 0.16);
+  background:
+    radial-gradient(ellipse at 83% 0%, rgb(var(--brand) / 0.12), transparent 43%),
+    linear-gradient(120deg, rgb(8 18 24 / 0.96), rgb(6 13 19 / 0.92));
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
+}
+
 .newsx-masthead::after {
   position: absolute;
   z-index: -1;
@@ -189,16 +202,156 @@ html.dark {
 
 .newsx-featured {
   position: relative;
+  isolation: isolate;
+  background: #071018;
+}
+
+.newsx-featured::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(4 9 13 / 0.96) 0%, rgb(4 9 13 / 0.8) 44%, rgb(4 9 13 / 0.28) 100%),
+    linear-gradient(0deg, rgb(4 9 13 / 0.72), transparent 48%);
+  content: "";
+  pointer-events: none;
 }
 
 .newsx-featured-copy {
-  background:
-    radial-gradient(ellipse at 0% 100%, rgb(var(--brand) / 0.08), transparent 45%),
-    rgb(var(--surface));
+  background: transparent;
 }
 
 .newsx-featured-image > div {
   height: 100%;
+}
+
+.newsx-featured-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.newsx-detail-card {
+  background: #071018;
+}
+
+.newsx-detail-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.newsx-detail-overlay {
+  background:
+    linear-gradient(90deg, rgb(4 9 13 / 0.94) 0%, rgb(4 9 13 / 0.74) 54%, rgb(4 9 13 / 0.2) 100%),
+    linear-gradient(0deg, rgb(4 9 13 / 0.92) 0%, rgb(4 9 13 / 0.26) 72%);
+  pointer-events: none;
+}
+
+.newsx-detail-image img {
+  filter: saturate(0.82) contrast(1.08) brightness(0.78);
+  transform: scale(1.025);
+}
+
+.newsx-featured-image img {
+  filter: saturate(0.82) contrast(1.08) brightness(0.78);
+  transform: scale(1.025);
+}
+
+.newsx-featured-copy .text-ink {
+  color: #eefaff;
+}
+
+.newsx-featured-copy .text-muted {
+  color: rgb(191 213 220);
+}
+
+.newsx-featured-copy .border-line {
+  border-color: rgb(255 255 255 / 0.24);
+}
+
+.newsx-featured-copy h2 {
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.48);
+}
+
+.newsx-latest {
+  background: rgb(5 12 17 / 0.7);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.06);
+}
+
+.newsx-latest .text-ink {
+  color: #eefaff;
+}
+
+.newsx-latest .text-muted {
+  color: rgb(155 184 192);
+}
+
+.newsx-latest-item:hover {
+  background: rgb(255 255 255 / 0.055);
+}
+
+.newsx-display {
+  font-family: "Arial Narrow", "Bahnschrift", "DIN Alternate", ui-sans-serif, sans-serif;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.dark .newsx-read-button {
+  box-shadow: 0 0 24px rgb(var(--brand) / 0.08);
+}
+
+.dark .newsx-read-button:hover {
+  box-shadow: 0 0 28px rgb(var(--brand) / 0.25);
+}
+
+.dark .newsx-header {
+  border-color: rgb(var(--brand) / 0.16);
+  background: rgb(5 10 15 / 0.82);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 0.16);
+}
+
+.dark .newsx-ticker {
+  background: rgb(7 14 20 / 0.86);
+}
+
+.dark .newsx-search {
+  background: linear-gradient(110deg, rgb(9 19 26 / 0.96), rgb(6 13 19 / 0.96));
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
+}
+
+.dark .newsx-source-card {
+  background: linear-gradient(110deg, rgb(9 19 26 / 0.96), rgb(6 13 19 / 0.96));
+}
+
+.dark .newsx-category-nav {
+  border-color: rgb(var(--brand) / 0.16);
+}
+
+.dark .newsx-card:hover {
+  box-shadow:
+    0 0 0 1px rgb(var(--brand) / 0.2),
+    0 18px 45px rgb(0 0 0 / 0.36),
+    0 0 26px rgb(var(--brand) / 0.06);
+  transform: translateY(-3px);
+}
+
+.dark .newsx-detail-card {
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
+}
+
+.dark .newsx-dimension-card {
+  background:
+    linear-gradient(145deg, rgb(10 20 27 / 0.98), rgb(7 14 20 / 0.98));
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.035);
+}
+
+.dark .newsx-dimension-card:hover,
+.dark .newsx-dimension-card[data-expanded="true"] {
+  border-color: rgb(var(--brand) / 0.42);
+  box-shadow: 0 0 24px rgb(var(--brand) / 0.07);
 }
 
 .newsx-three-column-grid > ul {
@@ -223,6 +376,11 @@ html.dark {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+.dark .font-editorial {
+  font-family: "Arial Narrow", "Bahnschrift", "DIN Alternate", ui-sans-serif, sans-serif;
+  letter-spacing: 0.005em;
+}
+
 .tracking-tightish {
   letter-spacing: -0.025em;
 }
@@ -230,5 +388,17 @@ html.dark {
 @media (prefers-reduced-motion: reduce) {
   .newsx-orbit {
     display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .newsx-featured::before {
+    background:
+      linear-gradient(0deg, rgb(4 9 13 / 0.98) 0%, rgb(4 9 13 / 0.82) 52%, rgb(4 9 13 / 0.3) 100%);
+  }
+
+  .newsx-detail-overlay {
+    background:
+      linear-gradient(0deg, rgb(4 9 13 / 0.98) 0%, rgb(4 9 13 / 0.78) 58%, rgb(4 9 13 / 0.35) 100%);
   }
 }

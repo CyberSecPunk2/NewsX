@@ -25,8 +25,9 @@ export function NewsXDimension({
 
   return (
     <section
+      data-expanded={isExpanded}
       className={cn(
-        "group min-w-0 overflow-hidden rounded-2xl border bg-surface transition-base",
+        "newsx-dimension-card group min-w-0 overflow-hidden rounded-2xl border bg-surface transition-base",
         isExpanded
           ? "border-brand/40 shadow-card"
           : "border-line hover:border-brand/40 hover:shadow-card",
