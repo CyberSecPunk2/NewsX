@@ -1,40 +1,29 @@
-export type Category = "AI" | "Technology" | "Science" | "Sports";
-
-export type Interest =
+export type Category =
   | "AI"
   | "Technology"
   | "Science"
   | "Sports"
   | "Entrepreneurship";
 
-export const ALL_CATEGORIES: Category[] = [
-  "AI",
-  "Technology",
-  "Science",
-  "Sports",
-];
+export type Interest = "AI" | "Technology";
 
-export const ALL_INTERESTS: Interest[] = [
-  "AI",
-  "Technology",
-  "Science",
-  "Sports",
-  "Entrepreneurship",
-];
+export const ALL_CATEGORIES: Interest[] = ["AI", "Technology"];
+
+export const ALL_INTERESTS: Interest[] = ["AI", "Technology"];
 
 /**
  * A single analytical segment: the three required text fields plus
  * a short, bold one-line insight that anchors the dimension.
  */
 export interface AnalysisSegment {
-  /** Bold, memorable one-line insight. */
+  /** Short, attributed label for the following source-grounded points. */
   insight: string;
-  /** The previous state of the world. */
-  before: string;
-  /** What has changed with this development. */
-  now: string;
-  /** A concrete real-life scenario. */
-  example: string;
+  /** Facts from the publisher feed, or clearly labeled verification checks. */
+  points?: string[];
+  /** Legacy fields retained for the unused illustrative data file. */
+  before?: string;
+  now?: string;
+  example?: string;
 }
 
 export interface NewsXAnalysis {
@@ -46,6 +35,7 @@ export interface NewsXAnalysis {
 export interface NewsStory {
   id: string;
   headline: string;
+  teaserHeadline?: string;
   categories: Category[];
   source: string;
   /** ISO date string for the (illustrative) publication date. */
@@ -55,7 +45,19 @@ export interface NewsStory {
   imageAlt: string;
   /** Optional link to the source. Only used when the source is verified. */
   sourceUrl?: string;
+  sources?: NewsSource[];
+  providers?: string[];
+  coverage?: "single-publisher" | "multiple-publishers";
+  corroboration?: {
+    providerCount: number;
+    publisherCount: number;
+  };
   analysis: NewsXAnalysis;
 }
 
-export type CategoryFilter = "All" | Category;
+export interface NewsSource {
+  name: string;
+  url: string;
+}
+
+export type CategoryFilter = "All" | Interest;

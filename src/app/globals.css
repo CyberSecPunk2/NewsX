@@ -114,3 +114,121 @@ body {
 html.dark {
   color-scheme: dark;
 }
+
+.newsx-page {
+  min-height: calc(100vh - 6.5rem);
+}
+
+.newsx-scrollbar {
+  scrollbar-width: none;
+}
+
+.newsx-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.newsx-masthead {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgb(var(--brand) / 0.13), transparent 42%),
+    linear-gradient(115deg, rgb(var(--surface)) 8%, rgb(var(--surface-muted)) 100%);
+}
+
+.newsx-masthead::after {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  background:
+    linear-gradient(135deg, transparent 30%, rgb(var(--brand) / 0.035)),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 18px,
+      rgb(var(--brand) / 0.035) 19px,
+      transparent 20px
+    );
+  content: "";
+  mask-image: linear-gradient(to left, black, transparent);
+  pointer-events: none;
+}
+
+.newsx-orbit {
+  position: absolute;
+  right: 7%;
+  top: 15%;
+  width: clamp(11rem, 27vw, 22rem);
+  aspect-ratio: 1;
+  border: 1px solid rgb(var(--brand) / 0.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.newsx-orbit::before,
+.newsx-orbit::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgb(var(--brand) / 0.1);
+  border-radius: 50%;
+  content: "";
+}
+
+.newsx-orbit::after {
+  inset: 25%;
+}
+
+.newsx-orbit-two {
+  right: 18%;
+  top: 36%;
+  width: clamp(7rem, 17vw, 14rem);
+  border-color: rgb(var(--brand) / 0.1);
+}
+
+.newsx-featured {
+  position: relative;
+}
+
+.newsx-featured-copy {
+  background:
+    radial-gradient(ellipse at 0% 100%, rgb(var(--brand) / 0.08), transparent 45%),
+    rgb(var(--surface));
+}
+
+.newsx-featured-image > div {
+  height: 100%;
+}
+
+.newsx-three-column-grid > ul {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .newsx-three-column-grid > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .newsx-three-column-grid > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.font-editorial {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.tracking-tightish {
+  letter-spacing: -0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsx-orbit {
+    display: none;
+  }
+}

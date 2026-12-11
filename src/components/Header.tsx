@@ -10,7 +10,7 @@ import { TopicSelector } from "./TopicSelector";
 interface HeaderProps {
   onOpenProfile: () => void;
   selectedInterestCount: number;
-  /** Visual-only topic selection (does not filter the feed). */
+  /** Locally stored topic preferences used to prioritise the feed. */
   selectedTopics: Interest[];
   onTopicsChange: (next: Interest[]) => void;
 }
@@ -48,7 +48,7 @@ export function Header({
           </span>
         </a>
 
-        {/* DD-marked area: visual topic selector. Lives in the header. */}
+        {/* Topic preferences are available in the header. */}
         <div className="hidden md:block">
           <TopicSelector selected={selectedTopics} onChange={onTopicsChange} />
         </div>

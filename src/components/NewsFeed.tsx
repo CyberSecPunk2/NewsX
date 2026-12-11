@@ -18,7 +18,8 @@ export function NewsFeed({ stories, selectedId, onSelect }: NewsFeedProps) {
           No stories in this category
         </h3>
         <p className="mt-2 text-sm text-muted">
-          Try a different filter to see more analysis.
+          Try another category or search term. New articles arrive with the
+          publishers&apos; RSS feeds.
         </p>
       </div>
     );

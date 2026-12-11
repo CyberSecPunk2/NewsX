@@ -1,7 +1,7 @@
 
 "use client";
 
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import type { AnalysisSegment } from "@/types/news";
 import { cn } from "@/lib/utils";
 import { useId } from "react";
@@ -54,7 +54,7 @@ export function NewsXDimension({
 
           <div className="min-w-0">
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-              NewsX Dimension
+              Article insight
             </p>
             <h3 className="break-words text-base font-bold leading-snug tracking-tight text-ink sm:text-lg">
               {title}
@@ -80,20 +80,21 @@ export function NewsXDimension({
         </span>
       </button>
 
-      {/* Key Insight */}
       <div className="border-t border-hairline bg-surface px-4 py-4 sm:px-5">
         <div className="min-w-0 border-l-[3px] border-brand pl-3 sm:pl-4">
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-brand">
-            Key Insight
+            Key takeaway
           </p>
 
-          <p className="break-words text-sm font-semibold leading-6 tracking-tight text-ink sm:text-base">
+          <p
+            className="break-words text-sm font-semibold leading-6 tracking-tight sm:text-base"
+            style={{ color: "rgb(var(--ink))" }}
+          >
             {segment.insight}
           </p>
         </div>
       </div>
 
-      {/* Expanded analysis */}
       {isExpanded && (
         <div
           id={bodyId}
@@ -102,105 +103,36 @@ export function NewsXDimension({
           <div className="mb-5 flex items-center gap-2">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
             <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
-              From Context to Impact
+              Point-by-point
             </p>
           </div>
 
-          <div className="space-y-5">
-            <AnalysisStep
-              number="01"
-              label="Before"
-              body={segment.before}
-            />
-
-            <AnalysisStep
-              number="02"
-              label="Now"
-              body={segment.now}
-              highlight
-            />
-
-            <AnalysisStep
-              number="03"
-              label="Example"
-              body={segment.example}
-              last
-            />
-          </div>
+          {segment.points?.length ? (
+            <ol className="space-y-3">
+              {segment.points.map((point, pointIndex) => (
+                <li
+                  key={`${pointIndex}-${point}`}
+                  className="flex min-w-0 items-start gap-3"
+                >
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft text-[10px] font-bold tabular-nums text-brand">
+                    {String(pointIndex + 1).padStart(2, "0")}
+                  </span>
+                  <p
+                    className="min-w-0 break-words text-sm leading-6"
+                    style={{ color: "rgb(var(--ink))" }}
+                  >
+                    {point}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="text-sm leading-6 text-muted">
+              Source-grounded points are not available for this story.
+            </p>
+          )}
         </div>
       )}
     </section>
-  );
-}
-
-function AnalysisStep({
-  number,
-  label,
-  body,
-  highlight = false,
-  last = false,
-}: {
-  number: string;
-  label: string;
-  body: string;
-  highlight?: boolean;
-  last?: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "min-w-0",
-        !last && "border-b border-hairline pb-5",
-      )}
-    >
-      <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span
-          className={cn(
-            "text-[10px] font-bold tabular-nums",
-            highlight ? "text-brand" : "text-muted",
-          )}
-        >
-          {number}
-        </span>
-
-        <span
-          className={cn(
-            "text-[10px] font-bold uppercase tracking-[0.15em]",
-            highlight ? "text-brand" : "text-muted",
-          )}
-        >
-          {label}
-        </span>
-
-        {highlight && (
-          <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-brand">
-            Current State
-          </span>
-        )}
-      </div>
-
-      <div
-        className={cn(
-          "min-w-0 space-y-3 break-words text-sm leading-7 text-ink",
-          highlight && "font-medium",
-        )}
-      >
-        {body.split(/\n\n+/).map((paragraph, idx) => (
-          <p key={idx}>{paragraph}</p>
-        ))}
-      </div>
-
-      {label === "Before" && (
-        <div className="mt-3 flex items-center gap-2 text-muted">
-          <ArrowRight
-            className="h-3.5 w-3.5 shrink-0"
-            aria-hidden="true"
-          />
-          <span className="text-[10px] font-medium">
-            What changed next
-          </span>
-        </div>
-      )}
-    </div>
   );
 }

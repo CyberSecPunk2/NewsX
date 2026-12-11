@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import {
+  BrainCircuit,
+  Cpu,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Category } from "@/types/news";
 
 interface SafeImageProps {
   src: string;
   alt: string;
   className?: string;
+  category?: Category;
   /** Optional aspect-ratio class (e.g. "aspect-[16/10]"). */
   aspectClass?: string;
 }
@@ -21,6 +27,7 @@ export function SafeImage({
   src,
   alt,
   className,
+  category = "Technology",
   aspectClass = "aspect-[16/10]",
 }: SafeImageProps) {
   const [errored, setErrored] = useState(false);
@@ -33,8 +40,8 @@ export function SafeImage({
         className,
       )}
     >
-      {errored ? (
-        <Fallback alt={alt} />
+      {errored || !src ? (
+        <Fallback category={category} />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -50,19 +57,19 @@ export function SafeImage({
   );
 }
 
-function Fallback({ alt }: { alt: string }) {
+function Fallback({ category }: { category: Category }) {
+  const Icon = category === "AI" ? BrainCircuit : Cpu;
+
   return (
     <div
       role="img"
-      aria-label={alt}
-      className="flex h-full w-full items-center justify-center bg-gradient-to-br from-surface-muted to-line px-6 text-center"
+      aria-label={`${category} editorial illustration`}
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-brand-soft via-surface-muted to-line"
     >
-      <div className="max-w-xs">
-        <div className="mx-auto mb-2 h-6 w-6 rounded-full border border-line" />
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-          Image unavailable
-        </p>
-        <p className="mt-1 text-[10px] leading-snug text-muted">{alt}</p>
+      <div className="absolute -right-5 -top-8 h-36 w-36 rounded-full border border-brand/15" />
+      <div className="absolute -bottom-16 -left-7 h-40 w-40 rounded-full border border-brand/15" />
+      <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-brand/20 bg-surface/75 text-brand shadow-card">
+        <Icon className="h-8 w-8" aria-hidden="true" />
       </div>
     </div>
   );
